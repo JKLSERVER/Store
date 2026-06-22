@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JKL SERVER</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0c0d14 0%, #16172b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    .widget {
+      max-width: 720px;
+      width: 100%;
+      background: rgba(22, 23, 35, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .widget:hover {
+      transform: translateY(-6px);
+    }
+
+    /* ===== الغلاف (الصورة فقط) ===== */
+    .cover {
+      position: relative;
+      height: 200px;
+      background: url('https://i.imgur.com/rImyOdH.png') center/cover no-repeat;
+    }
+
+    /* ===== JKL SERVER ONLINE تحت الغلاف ===== */
+    .cover-title-wrapper {
+      display: flex;
+      justify-content: center;
+      padding: 16px 20px 0 20px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .cover-title {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 10px 30px;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      animation: slideUp 0.8s ease-out;
+    }
+
+    @keyframes slideUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .cover-title .icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #5865f2, #7c8af5);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(88, 101, 242, 0.35);
+      flex-shrink: 0;
+    }
+
+    .cover-title .name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .cover-title .badge {
+      background: rgba(35, 165, 90, 0.9);
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 20px rgba(35, 165, 90, 0.2);
+    }
+
+    .cover-title .badge .dot {
+      width: 7px;
+      height: 7px;
+      background: #23a55a;
+      border-radius: 50%;
+      animation: dotPulse 1.8s ease-in-out infinite;
+      box-shadow: 0 0 8px #23a55a;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.6); }
+    }
+
+    /* ===== المحتوى الداخلي ===== */
+    .content {
+      padding: 20px 26px 26px;
+    }
+
+    .main-title {
+      text-align: center;
+      color: #c8d0e0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .main-title i {
+      color: #5865f2;
+      margin: 0 6px;
+    }
+
+    /* ---- الخدمات ---- */
+    .services {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .service-item {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 16px;
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.25s ease;
+    }
+
+    .service-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(88, 101, 242, 0.2);
+      transform: translateX(5px);
+    }
+
+    .service-item .icon {
+      font-size: 1.4rem;
+      min-width: 36px;
+      text-align: center;
+    }
+
+    .service-item .info .title {
+      color: #e8edf5;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .service-item .info .desc {
+      color: #8e95a8;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    /* ===== زخرفة الجودة والسعر والسرعة (تم إصلاحها) ===== */
+    .quality {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 16px;
+      padding: 14px 20px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      margin-bottom: 20px;
+    }
+
+    .quality .main-text {
+      color: #a5b4fc;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quality .main-text i {
+      color: #faa61a;
+      animation: starSpin 4s linear infinite;
+    }
+
+    .quality .main-text .divider {
+      color: #5865f2;
+      font-weight: 300;
+    }
+
+    .quality .sub-text {
+      color: #8e95a8;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    @keyframes starSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.1); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    /* ---- زر الانضمام فقط ---- */
+    .actions {
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-join {
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(135deg, #5865f2, #3f4bc7);
+      border: none;
+      padding: 15px 22px;
+      border-radius: 60px;
+      color: #fff;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 25px rgba(88, 101, 242, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-join:hover {
+      transform: scale(1.04) translateY(-3px);
+      box-shadow: 0 12px 40px rgba(88, 101, 242, 0.45);
+      background: linear-gradient(135deg, #6f7cf5, #5865f2);
+    }
+
+    .btn-join:active {
+      transform: scale(0.95);
+    }
+
+    .btn-join::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+      animation: btnPulse 3.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes btnPulse {
+      0%, 100% { transform: scale(0.7); opacity: 0; }
+      50% { transform: scale(1.3); opacity: 1; }
+    }
+
+    .btn-join i {
+      font-size: 1.15rem;
+      animation: iconFloat 2.2s ease-in-out infinite;
+    }
+
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* ===== الفوتر (مع JKL SERVER قبل الحقوق) ===== */
+    .footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      text-align: center;
+      color: #6d758f;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    .footer .brand {
+      color: #a5b4fc;
+      font-weight: 700;
+    }
+
+    .footer i {
+      color: #5865f2;
+      margin: 0 6px;
+    }
+
+    /* ---- استجابة ---- */
+    @media (max-width: 640px) {
+      .cover {
+        height: 160px;
+      }
+
+      .cover-title-wrapper {
+        padding: 12px 16px 0 16px;
+      }
+
+      .cover-title {
+        padding: 8px 18px;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        border-radius: 40px;
+      }
+
+      .cover-title .name {
+        font-size: 1.1rem;
+      }
+
+      .cover-title .icon {
+        width: 38px;
+        height: 38px;
+        font-size: 1.1rem;
+        border-radius: 12px;
+      }
+
+      .cover-title .badge {
+        font-size: 0.6rem;
+        padding: 3px 12px;
+      }
+
+      .content {
+        padding: 16px 16px 20px;
+      }
+
+      .main-title {
+        font-size: 0.95rem;
+      }
+
+      .service-item {
+        padding: 12px 14px;
+      }
+
+      .quality .main-text {
+        font-size: 0.85rem;
+        gap: 8px;
+      }
+
+      .btn-join {
+        padding: 14px;
+        font-size: 1rem;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .cover {
+        height: 130px;
+      }
+
+      .cover-title-wrapper {
+        padding: 10px 12px 0 12px;
+      }
+
+      .cover-title {
+        padding: 5px 12px;
+        gap: 6px;
+      }
+
+      .cover-title .name {
+        font-size: 0.9rem;
+      }
+
+      .cover-title .icon {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+        border-radius: 10px;
+      }
+
+      .cover-title .badge {
+        font-size: 0.5rem;
+        padding: 2px 8px;
+      }
+
+      .main-title {
+        font-size: 0.85rem;
+      }
+
+      .service-item .info .title {
+        font-size: 0.85rem;
+      }
+
+      .service-item .info .desc {
+        font-size: 0.75rem;
+      }
+
+      .quality .main-text {
+        font-size: 0.75rem;
+        gap: 4px;
+        flex-direction: column;
+      }
+
+      .quality .sub-text {
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="widget">
+
+    <!-- ===== الغلاف ===== -->
+    <div class="cover"></div>
+
+    <!-- ===== JKL SERVER ONLINE ===== -->
+    <div class="cover-title-wrapper">
+      <div class="cover-title">
+        <div class="icon">J</div>
+        <span class="name">JKL SERVER</span>
+        <span class="badge">
+          <span class="dot"></span> ONLINE
+        </span>
+      </div>
+    </div>
+
+    <!-- ===== المحتوى ===== -->
+    <div class="content">
+
+      <div class="main-title">
+        <i class="fas fa-crown"></i> JKL SERVER • CREDIT SYSTEM <i class="fas fa-crown"></i>
+      </div>
+
+      <!-- الخدمات -->
+      <div class="services">
+        <div class="service-item">
+          <span class="icon">💎</span>
+          <div class="info">
+            <div class="title">المنتجات الرقمية</div>
+            <div class="desc">نوفر مجموعة حصرية من الأدوات والخدمات الرقمية بأسعار تنافسية</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="icon">💻</span>
+          <div class="info">
+            <div class="title">تطوير المواقع</div>
+            <div class="desc">حوّل رصيدك إلى موقع ويب احترافي بتصميم خاص يخدم هوية مشروعك</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="icon">⚖️</span>
+          <div class="info">
+            <div class="title">نظام التعامل</div>
+            <div class="desc">اعتماد كامل على نظام الكريديت لضمان سرعة التنفيذ واستقرار العمليات</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== زخرفة الجودة ◈ السعر ◈ السرعة (تم إصلاحها) ===== -->
+      <div class="quality">
+        <div class="main-text">
+          <i class="fas fa-star"></i>
+          <span>الجودة</span>
+          <span class="divider">◈</span>
+          <span>السعر</span>
+          <span class="divider">◈</span>
+          <span>السرعة</span>
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="sub-text">✦ نضمن لك الأفضل دائماً ✦</div>
+      </div>
+
+      <!-- زر الانضمام -->
+      <div class="actions">
+        <a href="https://discord.gg/Bh3dscp5vh" target="_blank" class="btn-join">
+          <i class="fas fa-sign-in-alt"></i> انضمام
+        </a>
+      </div>
+
+      <!-- ===== الفوتر (JKL SERVER + الحقوق) ===== -->
+      <div class="footer">
+        <i class="fas fa-crown"></i>
+        <span class="brand">JKL SERVER</span>
+        <span>جميع الحقوق محفوظة</span>
+        <i class="fas fa-crown"></i>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
